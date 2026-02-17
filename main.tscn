@@ -1,0 +1,108 @@
+[gd_scene load_steps=14 format=3 uid="uid://f777h5iqfpsj"]
+
+[ext_resource type="Texture2D" uid="uid://dv1jgxtl7b65b" path="res://stud.png" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://fwgwqk0hn0q1" path="res://CameraPivot.gd" id="2_0xm2m"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_0xm2m"]
+sky_material = SubResource("ProceduralSkyMaterial_ig7tw")
+
+[sub_resource type="Environment" id="Environment_h2yge"]
+background_mode = 2
+sky = SubResource("Sky_0xm2m")
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+albedo_color = Color(2.64719e-07, 0.338419, 2.88785e-07, 1)
+albedo_texture = ExtResource("1_ig7tw")
+uv1_scale = Vector3(80, 80, 80)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ig7tw"]
+size = Vector3(100, 2, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0xm2m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7mycd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1bvp3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lquwl"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ig7tw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
+albedo_color = Color(1, 1, 0, 1)
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_h2yge")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Baseplate" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_0xm2m")
+mesh = SubResource("BoxMesh_ig7tw")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Baseplate"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Baseplate/StaticBody3D"]
+transform = Transform3D(100, 0, 0, 0, 2, 0, 0, 0, 100, 0, 0, 0)
+shape = SubResource("BoxShape3D_0xm2m")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+script = ExtResource("2_0xm2m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+transform = Transform3D(4.5, 0, 0, 0, 7, 0, 0, 0, 2, 0, 2.7, 0)
+shape = SubResource("BoxShape3D_7mycd")
+
+[node name="CameraPivot" type="Node3D" parent="CharacterBody3D"]
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.984808, 0.173648, 0, -0.173648, 0.984808, 0, 1.5, 6)
+
+[node name="Visuals" type="Node3D" parent="CharacterBody3D"]
+
+[node name="Torso" type="MeshInstance3D" parent="CharacterBody3D/Visuals"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 1, 0, 2, 0)
+mesh = SubResource("BoxMesh_1bvp3")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_lquwl")
+
+[node name="Head" type="MeshInstance3D" parent="CharacterBody3D/Visuals"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 3.5, 0)
+mesh = SubResource("SphereMesh_ig7tw")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_h2yge")
+
+[node name="Left Arm" type="MeshInstance3D" parent="CharacterBody3D/Visuals"]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, -1.5, 2, 0)
+mesh = SubResource("BoxMesh_1bvp3")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_lquwl")
+
+[node name="Right Arm" type="MeshInstance3D" parent="CharacterBody3D/Visuals"]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 1.5, 2, 0)
+mesh = SubResource("BoxMesh_1bvp3")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_lquwl")
+
+[node name="Left Leg" type="MeshInstance3D" parent="CharacterBody3D/Visuals"]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, -0.5, 0, 0)
+mesh = SubResource("BoxMesh_1bvp3")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_lquwl")
+
+[node name="Right Leg" type="MeshInstance3D" parent="CharacterBody3D/Visuals"]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 0.5, 0, 0)
+mesh = SubResource("BoxMesh_1bvp3")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_lquwl")
